@@ -1,0 +1,12 @@
+const express = require('express'), path = require('path');
+const { router: auth, requireUser } = require('./auth');
+const app = express();
+app.use((req, res, next) => { res.set('X-Content-Type-Options', 'nosniff'); next(); });
+app.use(express.json({ limit: '100kb' }));
+app.use('/api/auth', auth);
+app.use('/api/songs', requireUser, require('./routes/songs'));
+app.use('/api/posts', requireUser, require('./routes/posts'));
+app.use('/api', requireUser, require('./routes/account'));
+app.use(express.static(path.join(__dirname, '../frontend')));
+const port = process.env.PORT || 3000;
+app.listen(port, () => console.log(`Fretbook running at http://localhost:${port}`));

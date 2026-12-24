@@ -1,0 +1,2 @@
+{"name":"fretbook","private":true,"scripts":{"start":"node server.js"},"engines":{"node":">=22.13"},
+"dependencies":{"bcryptjs":"^3.0.0","express":"^5.1.0","jsonwebtoken":"^9.0.2","multer":"^2.0.2"}}
